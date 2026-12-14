@@ -22,7 +22,7 @@ export function Inside() {
         </Reveal>
 
         <Reveal className="mt-10">
-          <Tabs defaultValue="painel">
+          <Tabs defaultValue="alertas">
             <TabsList className="mx-auto flex h-auto w-full max-w-full flex-wrap justify-center gap-2 bg-transparent p-0">
               {tabs.map((t) => (
                 <TabsTrigger

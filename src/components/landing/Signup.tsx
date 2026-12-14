@@ -18,7 +18,7 @@ export function Signup() {
 
   const mutation = useMutation({
     mutationFn: submit,
-    onSuccess: (res) => {
+    onSuccess: (res, { data }) => {
       if (!res.ok) {
         toast.error("Não foi possível enviar o seu cadastro. Tente novamente.");
         return;
@@ -29,6 +29,12 @@ export function Signup() {
         } catch {
           // Tracking must not block confirmation.
         }
+        const registrationUrl = new URL("https://safeprice.com.br/register");
+        for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const) {
+          const value = data[key];
+          if (value) registrationUrl.searchParams.set(key, value);
+        }
+        window.location.assign(registrationUrl.toString());
       }
       setDone(true);
     },

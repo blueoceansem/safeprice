@@ -47,7 +47,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto -mt-20 max-w-[900px] px-4">
         <div className="relative rounded-[20px] border border-border/80 bg-card p-2 shadow-card sm:p-4">
           <WindowFrame label="Painel de margem do Safe Price">
-            <div className="grid items-start justify-center gap-4 bg-secondary p-3 sm:grid-cols-2 sm:p-5">
+            <div className="grid grid-cols-1 items-start gap-4 bg-secondary p-3 sm:grid-cols-2 sm:p-5">
               <ProductScreenshot id="faturamento" eager />
               <div className="hidden sm:block"><ProductScreenshot id="ranking" /></div>
             </div>

@@ -14,13 +14,23 @@ const inputClass =
 export function Signup() {
   const submit = useServerFn(submitTrialSignup);
   const [done, setDone] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", whatsapp: "", trap: "" });
+  const [form, setForm] = useState({ nome: "", email: "", whatsapp: "", company_site: "" });
 
   const mutation = useMutation({
     mutationFn: submit,
     onSuccess: (res) => {
-      if (res.ok) setDone(true);
-      else toast.error("Não foi possível enviar o seu cadastro. Tente novamente.");
+      if (!res.ok) {
+        toast.error("Não foi possível enviar o seu cadastro. Tente novamente.");
+        return;
+      }
+      if (res.delivered) {
+        try {
+          (window as Window & { fbq?: (command: string, event: string) => void }).fbq?.("track", "Lead");
+        } catch {
+          // Tracking must not block confirmation.
+        }
+      }
+      setDone(true);
     },
     onError: () => toast.error("Não foi possível enviar o seu cadastro. Tente novamente."),
   });
@@ -32,7 +42,16 @@ export function Signup() {
       toast.error("Informe um WhatsApp válido com DDD.");
       return;
     }
-    mutation.mutate({ data: form });
+    const params = new URLSearchParams(window.location.search);
+    mutation.mutate({
+      data: {
+        ...form,
+        utm_source: (params.get("utm_source") ?? "").slice(0, 512),
+        utm_medium: (params.get("utm_medium") ?? "").slice(0, 512),
+        utm_campaign: (params.get("utm_campaign") ?? "").slice(0, 512),
+        utm_content: (params.get("utm_content") ?? "").slice(0, 512),
+      },
+    });
   };
 
   return (
@@ -69,9 +88,10 @@ export function Signup() {
                     required
                     minLength={2}
                     maxLength={120}
+                    name="nome"
                     autoComplete="name"
-                    value={form.name}
-                    onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+                    value={form.nome}
+                    onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                     className={inputClass}
                   />
                 </label>
@@ -81,6 +101,7 @@ export function Signup() {
                     required
                     type="email"
                     maxLength={200}
+                    name="email"
                     autoComplete="email"
                     value={form.email}
                     onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
@@ -93,6 +114,7 @@ export function Signup() {
                     required
                     type="tel"
                     maxLength={30}
+                    name="whatsapp"
                     autoComplete="tel"
                     value={form.whatsapp}
                     onChange={(e) => setForm((p) => ({ ...p, whatsapp: e.target.value }))}
@@ -104,8 +126,8 @@ export function Signup() {
                     tabIndex={-1}
                     autoComplete="off"
                     name="company_site"
-                    value={form.trap}
-                    onChange={(e) => setForm((p) => ({ ...p, trap: e.target.value }))}
+                    value={form.company_site}
+                    onChange={(e) => setForm((p) => ({ ...p, company_site: e.target.value }))}
                   />
                 </div>
                 <button

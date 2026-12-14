@@ -25,11 +25,13 @@ export function Hero() {
           className="pointer-events-none absolute -bottom-32 -left-24 size-[380px] rounded-full bg-primary-foreground/10 blur-3xl"
         />
         <div className="relative mx-auto max-w-[980px]">
-          <h1 className="text-[1.65rem] leading-[1.2] font-extrabold tracking-[-0.02em] sm:text-[2.1rem] lg:text-[2.35rem]">
-            Vendedor de marketplace: quando o custo ou o imposto muda e o preço não, quem paga é o
-            seu lucro.
+          <h1 className="mx-auto max-w-[38ch] text-balance text-[clamp(1.25rem,6vw,1.65rem)] leading-[1.18] font-extrabold tracking-[-0.02em] sm:max-w-none sm:text-[2.1rem] sm:leading-[1.2] lg:text-[2.35rem]">
+            <span className="max-sm:block">Vendedor de marketplace:</span>{" "}
+            <span className="max-sm:mt-1 max-sm:block">
+              quando o custo ou o imposto muda e o preço não, quem paga é o seu lucro.
+            </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[760px] text-base text-primary-foreground/90 sm:text-[1.05rem]">
+          <p className="mx-auto mt-5 max-w-[760px] text-base text-primary-foreground/90 max-sm:max-w-[39ch] max-sm:text-pretty max-sm:text-[0.95rem] max-sm:leading-relaxed sm:text-[1.05rem]">
             O Safe Price não é uma calculadora. É uma ferramenta de gestão de preços que assegura a
             sua margem: monitora cada produto e te avisa quando o custo ou o imposto muda, antes de
             você perder dinheiro.

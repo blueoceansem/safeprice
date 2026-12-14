@@ -34,7 +34,9 @@ export function Signup() {
           const value = data[key];
           if (value) registrationUrl.searchParams.set(key, value);
         }
-        window.location.assign(registrationUrl.toString());
+        window.setTimeout(() => {
+          window.location.assign(registrationUrl.toString());
+        }, 500);
       }
       setDone(true);
     },

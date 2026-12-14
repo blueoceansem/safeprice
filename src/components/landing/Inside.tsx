@@ -2,14 +2,15 @@ import { BellRing, FileText, LayoutDashboard, Store } from "lucide-react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { AlertsPanel, ChannelMarginPanel, MarginPanel, NfePanel, WindowFrame } from "./Mockups";
+import { WindowFrame } from "./Mockups";
+import { ProductScreenshot } from "./ProductScreenshot";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const tabs = [
-  { id: "painel", label: "Painel de margem", icon: LayoutDashboard, panel: <MarginPanel /> },
-  { id: "alertas", label: "Alertas", icon: BellRing, panel: <AlertsPanel /> },
-  { id: "nfe", label: "NF-e", icon: FileText, panel: <NfePanel /> },
-  { id: "canais", label: "Margem por marketplace", icon: Store, panel: <ChannelMarginPanel /> },
+  { id: "painel", label: "Painel de margem", icon: LayoutDashboard, screens: ["faturamento", "ranking"] as const },
+  { id: "alertas", label: "Alertas", icon: BellRing, screens: ["genie", "alerta-catalogo"] as const },
+  { id: "nfe", label: "NF-e", icon: FileText, screens: ["projecao"] as const },
+  { id: "canais", label: "Margem por marketplace", icon: Store, screens: ["matriz", "precos", "canais"] as const },
 ];
 
 export function Inside() {
@@ -38,7 +39,13 @@ export function Inside() {
               {tabs.map((t) => (
                 <TabsContent key={t.id} value={t.id} className="mt-0">
                   <WindowFrame label={`Tela do Safe Price: ${t.label}`}>
-                    <div className="min-h-[340px]">{t.panel}</div>
+                    <div className="flex flex-wrap items-start justify-center gap-4 bg-secondary p-3 sm:p-5">
+                      {t.screens.map((id) => (
+                        <div key={id} className="w-full max-w-[360px] sm:w-[calc(50%-0.5rem)]">
+                          <ProductScreenshot id={id} />
+                        </div>
+                      ))}
+                    </div>
                   </WindowFrame>
                 </TabsContent>
               ))}

@@ -1,6 +1,7 @@
 import { CheckCircle2, Music2, Package, ShieldCheck, Shirt, ShoppingBag, ShoppingCart, Store } from "lucide-react";
 
-import { MarginPanel, WindowFrame } from "./Mockups";
+import { WindowFrame } from "./Mockups";
+import { ProductScreenshot } from "./ProductScreenshot";
 
 const marketplaces = [
   { name: "Mercado Livre", icon: Store },
@@ -46,7 +47,10 @@ export function Hero() {
       <div className="relative z-10 mx-auto -mt-20 max-w-[900px] px-4">
         <div className="relative rounded-[20px] border border-border/80 bg-card p-2 shadow-card sm:p-4">
           <WindowFrame label="Painel de margem do Safe Price">
-            <MarginPanel compact />
+            <div className="grid items-start justify-center gap-4 bg-secondary p-3 sm:grid-cols-2 sm:p-5">
+              <ProductScreenshot id="faturamento" eager />
+              <div className="hidden sm:block"><ProductScreenshot id="ranking" /></div>
+            </div>
           </WindowFrame>
           <div className="animate-float-soft mt-3 flex items-center justify-center gap-3.5 rounded-2xl border border-border bg-card px-5 py-3 shadow-float sm:absolute sm:-bottom-5 sm:-left-5 sm:mt-0">
             <span className="flex size-11 items-center justify-center rounded-xl bg-success-soft text-success">
